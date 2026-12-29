@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>QISSA-E-QALEEN | Rugs • Interiors</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Georgia,serif}
+body{background:#fff;color:#111}
+.top{background:#000;color:#fff;text-align:center;padding:10px;font-size:12px;letter-spacing:1px}
+header{position:sticky;top:0;background:#fff;border-bottom:1px solid #eee;display:flex;justify-content:space-between;align-items:center;padding:8px 12px;z-index:100;gap:8px}
+.menu-btn{font-size:26px;cursor:pointer;border:none;background:none;color:#000;flex-shrink:0;padding:2px}
+.logo{display:flex;align-items:center;gap:8px;cursor:pointer;flex:1;min-width:0;justify-content:center}
+.logo img{height:42px;width:42px;object-fit:cover;object-position:top;border-radius:6px;flex-shrink:0}
+.logo h2{font-size:clamp(13px,4.3vw,19px);letter-spacing:1.5px;font-weight:400;line-height:1;white-space:nowrap;overflow:hidden}
+.logo small{display:block;font-size:8px;letter-spacing:3px;text-align:center;color:#888;margin-top:3px;white-space:nowrap}
+.header-spacer{width:30px;flex-shrink:0}
+.hero{text-align:center;padding:16px}
+.hero img.main{width:100%;border-radius:6px;height:360px;object-fit:cover}
+.hero h2{font-size:32px;font-weight:400;line-height:1.2;margin:22px 0 10px}
+.hero p{color:#666;font-size:14px;line-height:1.6}
+.btn{display:inline-block;background:#8a5a2b;color:#fff;padding:13px 26px;text-decoration:none;margin-top:16px;font-size:13px;letter-spacing:1px;cursor:pointer;border:none}
+.section{padding:28px 16px}
+.section h3{text-align:center;font-size:26px;font-weight:400;margin-bottom:6px}
+.section p.sub{text-align:center;color:#777;font-size:13px;margin-bottom:20px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.card img{width:100%;height:180px;object-fit:cover;border-radius:6px}
+.card p{text-align:center;margin-top:8px;font-size:12px;letter-spacing:1px}
+.card{cursor:pointer}
+.product{background:#f9f7f4;border-radius:8px;padding:10px;text-align:center;cursor:pointer}
+.product img{width:100%;height:210px;object-fit:cover;border-radius:6px}
+.product h4{margin:10px 0 4px;font-weight:400}
+.product span{font-size:13px;color:#555}
+.wa{display:block;background:#1e7a4a;color:#fff;text-align:center;padding:12px;margin:10px 0;text-decoration:none;border-radius:6px;font-size:14px}
+.social{display:flex;gap:12px;justify-content:center;margin:16px 0;align-items:center}
+.social a{width:44px;height:44px;border-radius:50%;display:flex;align-items:center;justify-content:center;text-decoration:none;background:#fff;border:1px solid #ddd}
+.social a img{width:24px;height:24px;object-fit:contain}
+.bespoke{background:#f3ece3;padding:30px 16px;text-align:center}
+.overlay{display:none;position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0.5);z-index:200}
+.drawer{position:fixed;top:0;left:-300px;width:280px;height:100%;background:#fff;z-index:300;transition:0.3s;padding:20px;overflow-y:auto}
+.drawer.open{left:0}.overlay.show{display:block}
+.drawer .close{font-size:24px;cursor:pointer;text-align:right}
+.drawer h2{font-size:18px;letter-spacing:2px;margin:10px 0 20px}
+.drawer a{display:block;padding:14px 0;border-bottom:1px solid #eee;text-decoration:none;color:#111;font-size:16px;cursor:pointer}
+.drawer a small{display:block;color:#888;font-size:12px;margin-top:3px}
+.drawer-search{display:flex;align-items:center;gap:10px;border:1px solid #111;border-radius:999px;padding:12px 14px;margin:10px 0 6px;background:#fafafa}
+.drawer-search svg{width:20px;height:20px;flex-shrink:0}
+.drawer-search input{border:none;outline:none;background:transparent;width:100%;font-size:15px;font-family:'Inter',Arial,sans-serif}
+.blog-card{background:#faf8f5;border-radius:8px;padding:16px;margin-bottom:12px}
+.about-box{background:#fff;border:1px solid #eee;border-radius:8px;padding:20px;line-height:1.9;color:#555;font-size:14px}
+footer{background:#f2f2f2;padding:30px 20px 20px;text-align:center}
+footer .foot-logo img{width:100%;max-width:320px}
+.email-box{display:flex;background:#fff;border:1px solid #ddd;border-radius:30px;overflow:hidden;margin:22px 0}
+.email-box input{flex:1;border:none;padding:15px 18px;outline:none}
+.email-box button{border:none;background:none;padding:0 20px;font-size:22px;cursor:pointer}
+.certs{display:flex;justify-content:space-between;gap:8px;margin:22px 0}
+.certs div{background:#fff;border:1px solid #ddd;border-radius:50%;width:64px;height:64px;display:flex;align-items:center;justify-content:center;font-size:9px;text-align:center;padding:6px}
+.foot-links{text-align:left}.foot-links a{display:block;color:#111;text-decoration:none;padding:10px 0;border-bottom:1px solid #e5e5e5;cursor:pointer}
+.cat-page{display:none}
+.cat-top{position:sticky;top:57px;background:#fff;padding:12px;border-bottom:1px solid #eee;z-index:90}
+.back-btn{background:#111;color:#fff;border:none;padding:10px 16px;border-radius:6px;cursor:pointer;margin-bottom:12px}
+.cat-pills{display:flex;gap:8px;overflow-x:auto;padding:10px 0;white-space:nowrap;scrollbar-width:none}
+.cat-pills::-webkit-scrollbar{display:none}
+.cat-pills button{border:1px solid #ddd;background:#fff;padding:9px 14px;border-radius:20px;cursor:pointer;white-space:nowrap;font-family:'Inter',Arial,sans-serif;font-size:13px}
+.cat-pills button.active{background:#8a5a2b;color:#fff;border-color:#8a5a2b}
+.cat-sec{padding:22px 16px;border-bottom:8px solid #faf8f5}
+.search-overlay{display:none;position:fixed;top:0;left:0;width:100%;height:100%;background:#fff;z-index:600;overflow-y:auto}
+.search-overlay.show{display:block}
+.search-top{display:flex;align-items:center;gap:10px;padding:14px 16px;border-bottom:1px solid #eee;position:sticky;top:0;background:#fff;z-index:2}
+.search-top input{flex:1;border:1px solid #111;border-radius:999px;padding:13px 18px;font-size:15px;font-family:'Inter',Arial,sans-serif;outline:none}
+.search-close{font-size:24px;cursor:pointer;color:#000;background:none;border:none}
+.search-hint{font-family:'Inter',Arial,sans-serif;font-size:12px;color:#888;padding:12px 16px}
+.search-chips{display:flex;gap:8px;flex-wrap:wrap;padding:0 16px 10px}
+.search-chips button{font-family:'Inter',Arial,sans-serif;border:1px solid #e5e5e5;background:#fff;padding:8px 12px;border-radius:999px;font-size:12px;cursor:pointer}
+.search-suggest{padding:0 16px}
+.search-suggest button{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:#fff;border:none;border-bottom:1px solid #f1f1f1;padding:12px 0;cursor:pointer;font-family:'Inter',Arial,sans-serif;font-size:14px;color:#000}
+.search-suggest button img{width:44px;height:44px;object-fit:cover;border-radius:6px}
+.search-suggest button span{color:#888;font-size:12px;display:block}
+.search-results{padding:10px 16px 30px}
+.search-results h3{font-family:'Playfair Display',serif;font-size:22px;font-weight:400;margin:14px 0 4px;text-align:left}
+.search-results .res-count{font-family:'Inter',Arial,sans-serif;font-size:12px;color:#888;margin-bottom:14px}
+.cart-overlay{display:none;position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0.4);z-index:600}
+.cart-overlay.show{display:block}
+.cart-drawer{position:fixed;top:0;right:-340px;width:330px;max-width:90vw;height:100%;background:#fff;z-index:700;transition:0.3s;display:flex;flex-direction:column;font-family:'Inter',Arial,sans-serif}
+.cart-drawer.open{right:0}
+.cart-head{display:flex;justify-content:space-between;align-items:center;padding:18px;border-bottom:1px solid #eee}
+.cart-head b{font-size:17px}
+.cart-head span{font-size:22px;cursor:pointer;color:#000}
+.cart-body{flex:1;overflow-y:auto;padding:16px}
+.cart-item{display:flex;gap:12px;margin-bottom:16px;border-bottom:1px solid #f1f1f1;padding-bottom:14px}
+.cart-item img{width:70px;height:70px;object-fit:cover;border-radius:8px}
+.cart-item-info{flex:1}.cart-item-info b{font-size:14px}.cart-item-info p{font-size:12px;color:#888;margin:4px 0}
+.cart-item-price{font-size:14px;font-weight:600}
+.cart-remove{font-size:12px;color:#c00;cursor:pointer;background:none;border:none;margin-top:6px;text-decoration:underline}
+.cart-foot{padding:16px;border-top:1px solid #eee}
+.cart-total{display:flex;justify-content:space-between;font-weight:600;margin-bottom:12px}
+.cart-checkout{width:100%;background:#000;color:#fff;border:none;padding:15px;font-family:'Inter',Arial,sans-serif;font-size:14px;letter-spacing:1px;border-radius:6px;cursor:pointer}
+.cart-continue{width:100%;background:#fff;color:#000;border:1px solid #ddd;padding:12px;font-family:'Inter',Arial,sans-serif;font-size:13px;border-radius:6px;margin-top:10px;cursor:pointer}
+.mp-page{font-family:'Inter',Arial,sans-serif;background:#fff}
+.mp-head{padding:18px 16px 0}
+.mp-head .mp-title{font-family:'Playfair Display',Georgia,serif;font-size:38px;font-weight:400;color:#111;line-height:1;margin:8px 0 12px}
+.mp-filter-bar{display:flex;justify-content:space-between;align-items:center;padding:0 16px 14px;border-bottom:1px solid #f0f0f0}
+.mp-filter-btn{font-family:'Inter',Arial,sans-serif;background:none;border:none;font-size:14px;letter-spacing:1.5px;cursor:pointer;display:flex;align-items:center;gap:8px;font-weight:500}
+.mp-view-toggle{display:flex;gap:8px;align-items:center}
+.mp-view-btn{width:36px;height:36px;border:1px solid #eee;background:#fff;border-radius:6px;cursor:pointer;font-size:16px;display:flex;align-items:center;justify-content:center}
+.mp-view-btn.active{background:#f5f5f5;border-color:#ddd}
+.mp-count{font-family:'Inter',Arial,sans-serif;font-size:12px;color:#888;padding:12px 16px 0}
+.mp-grid{display:grid;grid-template-columns:1fr 1fr;gap:28px 12px;padding:16px}
+@media(min-width:768px){.mp-grid{grid-template-columns:repeat(5,1fr);gap:28px 16px;padding:20px}}
+.mp-grid.one-col{grid-template-columns:1fr;gap:30px}
+.mp-grid.one-col .mp-product img{aspect-ratio:4/3}
+.mp-product{background:transparent;border:none;padding:0;text-align:center;cursor:pointer;position:relative}
+.mp-img-wrap{position:relative}
+.mp-product img{width:100%;aspect-ratio:1/1;object-fit:cover;display:block;background:#f5f5f5;border-radius:0}
+.mp-soldout{position:absolute;top:-10px;left:50%;transform:translateX(-50%);background:#f3ece6;color:#111;font-family:'Inter',Arial,sans-serif;font-size:11px;padding:5px 10px;border-radius:999px;white-space:nowrap;box-shadow:0 2px 8px rgba(0,0,0,0.08);z-index:2}
+.mp-product h4{font-family:'Inter',Arial,sans-serif;font-size:14px;font-weight:500;color:#111;margin:14px 0 4px}
+.mp-product .mp-price{font-family:'Inter',Arial,sans-serif;font-size:13px;color:#111}
+.mp-product .mp-price s{color:#999;font-size:12px;margin-left:5px}
+.mp-catalog{display:flex;align-items:center;justify-content:center;gap:6px;margin-top:10px;font-family:'Inter',Arial,sans-serif;font-size:13px;color:#111;cursor:pointer}
+.mp-catalog input{width:17px;height:17px;accent-color:#111;cursor:pointer}
+.mp-empty{font-family:'Inter',Arial,sans-serif;text-align:center;color:#888;padding:40px 16px;font-size:14px}
+.mp-filter-overlay{display:none;position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0.4);z-index:400}
+.mp-filter-drawer{position:fixed;top:0;left:-320px;width:300px;height:100%;background:#fff;z-index:500;transition:0.3s;padding:20px;overflow-y:auto;font-family:'Inter',Arial,sans-serif}
+.mp-filter-drawer.open{left:0}
+.mp-filter-drawer h3{font-family:'Playfair Display',serif;font-size:22px;font-weight:400;margin:10px 0 20px}
+.mp-filter-drawer h4{font-family:'Inter',Arial,sans-serif;font-size:13px;letter-spacing:1px;margin:22px 0 10px;color:#111}
+.mp-f-opt{display:flex;align-items:center;gap:10px;padding:11px 0;border-bottom:1px solid #f1f1f1;font-family:'Inter',Arial,sans-serif;font-size:14px;cursor:pointer}
+.mp-f-opt input{width:18px;height:18px;accent-color:#111}
+.mp-apply{width:100%;background:#111;color:#fff;border:none;padding:14px;font-family:'Inter',Arial,sans-serif;font-size:14px;letter-spacing:1px;border-radius:6px;margin-top:24px;cursor:pointer}
+.mp-clear{width:100%;background:#fff;color:#111;border:1px solid #ddd;padding:12px;font-family:'Inter',Arial,sans-serif;font-size:13px;border-radius:6px;margin-top:10px;cursor:pointer}
+.p-detail{padding:16px;max-width:800px;margin:0 auto}.p-detail img.main{width:100%;height:320px;object-fit:cover;border-radius:10px}
+.p-detail h1{font-size:28px;font-weight:400;margin:16px 0 6px}
+.p-detail .price{font-size:22px;color:#8a5a2b}.p-detail .price s{color:#999;font-size:15px}
+.label{font-size:13px;letter-spacing:1px;margin:18px 0 8px;font-weight:bold}
+.color-row{display:flex;gap:10px}.color-dot{width:38px;height:38px;border-radius:50%;border:2px solid #ddd;cursor:pointer}.color-dot.sel{border:3px solid #111}
+.size-row{display:flex;flex-wrap:wrap;gap:8px}.size-btn{border:1px solid #ccc;background:#fff;padding:10px 12px;border-radius:6px;cursor:pointer}.size-btn.sel{background:#111;color:#fff}
+.qty-row{display:flex;align-items:center;border:1px solid #ccc;border-radius:6px;width:150px;overflow:hidden;margin-top:8px}
+.qty-row button{flex:1;background:#fff;border:none;padding:14px;font-size:20px;cursor:pointer}
+.qty-row b{flex:1;text-align:center;font-size:18px;font-family:Arial}
+.buy-btn{width:100%;background:#111;color:#fff;border:none;padding:16px;font-size:15px;letter-spacing:1px;border-radius:6px;margin-top:16px;cursor:pointer}
+.add-btn{width:100%;background:#fff;color:#111;border:2px solid #111;padding:14px;font-size:15px;letter-spacing:1px;border-radius:6px;margin-top:10px;cursor:pointer}
+.acc{border-top:1px solid #eee;margin-top:18px}.acc-item{border-bottom:1px solid #eee;padding:14px 0;cursor:pointer}
+.acc-item b{display:flex;justify-content:space-between}.acc-item p{display:none;color:#666;font-size:14px;line-height:1.8;margin-top:10px}.acc-item.open p{display:block}
+.review{border:1px solid #eee;border-radius:10px;padding:14px;margin-bottom:10px}.stars{color:#e6a817}
+.checkout-wrap{display:grid;grid-template-columns:1fr;max-width:1100px;margin:0 auto}
+@media(min-width:800px){.checkout-wrap{grid-template-columns:1.15fr .85fr}.summary{order:2}.check-form{order:1}}
+.summary{background:#f5f5f5;padding:24px 20px}
+.sum-item{display:flex;align-items:center;gap:14px}
+.sum-img{position:relative;flex-shrink:0}.sum-img img{width:64px;height:64px;object-fit:cover;border-radius:10px;border:1px solid #ddd}
+.sum-badge{position:absolute;top:-8px;right:-8px;background:#000;color:#fff;width:22px;height:22px;border-radius:50%;font-size:12px;display:flex;align-items:center;justify-content:center;font-family:Arial}
+.sum-name{flex:1}.sum-name b{font-weight:400;font-family:Arial}.sum-name span{display:block;color:#666;font-size:13px;font-family:Arial;margin-top:2px}
+.sum-price{font-family:Arial;font-size:15px}
+.sum-row{display:flex;justify-content:space-between;margin-top:16px;font-family:Arial;font-size:15px}.sum-row .grey{color:#666;font-size:14px}
+.sum-total{display:flex;justify-content:space-between;align-items:center;margin-top:22px;font-family:Arial}.sum-total b{font-size:20px}.sum-total .inr{color:#666;font-size:13px;margin-right:6px}
+.sum-tax{color:#666;font-size:14px;font-family:Arial;margin-top:4px}
+.check-form{padding:24px 20px 40px;font-family:Arial}.check-form h2{font-family:Arial;font-size:24px;font-weight:600;display:flex;justify-content:space-between;margin:18px 0 14px}
+.check-form h2:first-child{margin-top:0}.check-form h2 a{font-size:14px;color:#1773b0;font-weight:400;text-decoration:none}
+.f-input{width:100%;padding:15px 14px;border:1px solid #d9d9d9;border-radius:10px;font-size:15px;font-family:Arial;margin-bottom:12px;outline:none}
+.f-input:focus{border-color:#111}.f-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}.f-row3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px}
+@media(max-width:560px){.f-row3{grid-template-columns:1fr 1fr}.f-row3 .f-input:last-child{grid-column:span 2}}
+.f-check{display:flex;gap:10px;align-items:center;font-family:Arial;font-size:15px;margin:4px 0 8px}.f-check input{width:20px;height:20px;accent-color:#111}
+.ship-box{border:1px solid #d9d9d9;border-radius:10px;padding:15px 14px;display:flex;justify-content:space-between;font-family:Arial;margin-bottom:12px;background:#fafafa}
+.pay-box{border:1px solid #d9d9d9;border-radius:10px;padding:18px;text-align:center;font-family:Arial}.pay-box img{width:220px;height:220px;object-fit:contain}
+.upi-id{background:#f5f5f5;padding:11px;border-radius:8px;font-weight:bold;margin:12px 0;word-break:break-all}
+.copy-btn{background:#111;color:#fff;border:none;padding:10px 18px;border-radius:8px;cursor:pointer}
+.pay-app-btn{display:block;background:#1773b0;color:#fff;text-align:center;padding:15px;text-decoration:none;border-radius:10px;margin-top:12px;font-family:Arial;font-weight:600}
+.success-box{display:none;background:#e8f5e9;border:1px solid #a5d6a7;padding:20px;border-radius:10px;text-align:center;margin-top:16px;line-height:1.7;font-family:Arial}
+/* ===== MY ORDERS PAGE ===== */
+.orders-wrap{max-width:800px;margin:0 auto;padding:16px;font-family:'Inter',Arial,sans-serif}
+.orders-tabs{display:flex;gap:10px;margin:12px 0 18px}
+.orders-tab{flex:1;padding:13px;border:1px solid #ddd;background:#fff;border-radius:10px;cursor:pointer;font-family:'Inter',Arial,sans-serif;font-size:14px;font-weight:600}
+.orders-tab.active{background:#111;color:#fff;border-color:#111}
+.order-card{border:1px solid #eee;border-radius:14px;overflow:hidden;margin-bottom:16px;background:#fff}
+.order-card-head{display:flex;justify-content:space-between;align-items:center;padding:14px 16px;background:#faf8f5;border-bottom:1px solid #eee}
+.order-card-head b{font-size:14px}
+.order-status{background:#fff3cd;color:#7a5a00;padding:5px 10px;border-radius:999px;font-size:12px;font-weight:600}
+.order-body{padding:16px;display:flex;gap:14px}
+.order-body img{width:84px;height:84px;object-fit:cover;border-radius:10px;flex-shrink:0}
+.order-info{flex:1;font-size:13px;line-height:1.7;color:#444}
+.order-info b{color:#111;font-size:15px}
+.order-foot{padding:0 16px 16px}
+.track-btn{display:block;background:#25D366;color:#fff;text-align:center;padding:14px;border-radius:10px;font-weight:700;font-family:'Inter',Arial,sans-serif;text-decoration:none;font-size:14px}
+.track-btn2{display:block;background:#111;color:#fff;text-align:center;padding:13px;border-radius:10px;font-weight:600;font-family:'Inter',Arial,sans-serif;border:none;width:100%;cursor:pointer;margin-top:10px}
+.empty-order{text-align:center;color:#888;padding:40px 16px;line-height:1.8}
+</style>
+</head>
+<body>
+<div class="top">BEGIN YOUR QISSA WITH 10% OFF • USE CODE: QISSA10</div>
+<header>
+<button class="menu-btn" onclick="openMenu()">☰</button>
+<div class="logo" onclick="goHome()"><img src="https://i.imgur.com/IcoBIzZ.jpeg"><div><h2>QISSA-E-QALEEN</h2><small>RUGS • INTERIORS</small></div></div>
+<div class="header-spacer"></div>
+</header>
+
+<div class="search-overlay" id="searchOverlay">
+  <div class="search-top"><input type="text" id="searchInput" placeholder="Search - Noor, Red, Bedroom, Handknotted..." oninput="doSearch(this.value)" autocomplete="off"><button class="search-close" onclick="closeSearch()">✕</button></div>
+  <div class="search-hint">Popular: Handknotted • Red • Bedroom • Modern • Under 50000</div>
+  <div class="search-chips">
+    <button onclick="quickSearch('Handknotted')">Handknotted</button>
+    <button onclick="quickSearch('Handloom')">Handloom</button>
+    <button onclick="quickSearch('Red')">Red</button>
+    <button onclick="quickSearch('Bedroom')">Bedroom</button>
+    <button onclick="quickSearch('Modern')">Modern</button>
+    <button onclick="quickSearch('Sasta')">Sasta / Under 50000</button>
+  </div>
+  <div class="search-suggest" id="searchSuggest"></div>
+  <div class="search-results"><div id="searchResults"></div></div>
+</div>
+
+<div class="cart-overlay" id="cartOverlay" onclick="closeCart()"></div>
+<div class="cart-drawer" id="cartDrawer">
+  <div class="cart-head"><b>MY CART</b><span onclick="closeCart()">✕</span></div>
+  <div class="cart-body" id="cartBody"></div>
+  <div class="cart-foot" id="cartFoot"></div>
+</div>
+
+<div class="overlay" id="overlay" onclick="closeMenu()"></div>
+<div class="drawer" id="drawer"><div class="close" onclick="closeMenu()">✕</div><h2>QISSA-E-QALEEN</h2>
+<div class="drawer-search">
+<svg viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><line x1="16.5" y1="16.5" x2="21" y2="21"/></svg>
+<input type="text" placeholder="Search Qaleen..." oninput="doSearchFromDrawer(this.value)">
+</div>
+<a onclick="openMyOrders()">My Orders<small>Track, Cart & Order Details</small></a>
+<a onclick="openProduct('all')">Shop<small>All Products</small></a><a onclick="openCategory('all')">Style<small>Shop by Categories</small></a>
+<a onclick="goHomeTo('custom')">Custom<small>Bespoke</small></a><a onclick="goHomeTo('installations')">Carpet Installation<small>Wall, Ceiling & Hanging</small></a>
+<a onclick="goHomeTo('blog')">Blog<small>Stories</small></a><a onclick="goHomeTo('about')">About Us<small>Our Story</small></a><a onclick="goHomeTo('contact')">Contact<small>WhatsApp, Instagram</small></a>
+<div class="social"><a href="https://www.instagram.com/qissa_e_qaleen" target="_blank"><img src="https://upload.wikimedia.org/wikipedia/commons/a/a5/Instagram_icon.png"></a><a href="https://www.linkedin.com/showcase/qissaeqaleen/" target="_blank"><img src="https://upload.wikimedia.org/wikipedia/commons/c/ca/LinkedIn_logo_initials.png"></a><a href="https://wa.me/918840086369" target="_blank"><img src="https://upload.wikimedia.org/wikipedia/commons/6/6b/WhatsApp.svg"></a></div>
+<a href="https://wa.me/918840086369" target="_blank" style="background:#1e7a4a;color:#fff;text-align:center;border-radius:6px">WhatsApp: 8840086369</a></div>
+
+<div id="homeView">
+<div class="hero"><img class="main" src="https://images.unsplash.com/photo-1600166898405-da9535204843?w=1000&q=80"><h2>Timeless Qaleen,<br>Beautiful Spaces.</h2><p>Hand-knotted with love in Bhadohi,<br>made for your home, your story.</p><a class="btn" onclick="openProduct('all')">EXPLORE NOW →</a>
+<div class="social"><a href="https://www.instagram.com/qissa_e_qaleen" target="_blank"><img src="https://upload.wikimedia.org/wikipedia/commons/a/a5/Instagram_icon.png"></a><a href="https://www.linkedin.com/showcase/qissaeqaleen/" target="_blank"><img src="https://upload.wikimedia.org/wikipedia/commons/c/ca/LinkedIn_logo_initials.png"></a><a href="https://wa.me/918840086369" target="_blank"><img src="https://upload.wikimedia.org/wikipedia/commons/6/6b/WhatsApp.svg"></a></div></div>
+<div class="section" id="categories"><h3>Shop by Categories</h3><p class="sub">Tap any category</p><div class="grid">
+<div class="card" onclick="openCategory('new')"><img src="https://images.unsplash.com/photo-1600166898405-da9535204843?w=600&q=80"><p>NEW ARRIVALS →</p></div>
+<div class="card" onclick="openCategory('handknotted')"><img src="https://images.unsplash.com/photo-1600166898405-da9535204843?w=600&q=80"><p>HANDKNOTTED →</p></div>
+<div class="card" onclick="openCategory('tufted')"><img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=600&q=80"><p>TUFTED →</p></div>
+<div class="card" onclick="openCategory('machine')"><img src="https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?w=600&q=80"><p>MACHINE WOVEN →</p></div>
+<div class="card" onclick="openCategory('flatweave')"><img src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?w=600&q=80"><p>FLATWEAVE →</p></div>
+<div class="card" onclick="openCategory('abstract')"><img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=600&q=80"><p>ABSTRACT →</p></div>
+<div class="card" onclick="openCategory('solid')"><img src="https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?w=600&q=80"><p>SOLID →</p></div>
+<div class="card" onclick="openCategory('transitional')"><img src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?w=600&q=80"><p>TRANSITIONAL →</p></div>
+<div class="card" onclick="openCategory('traditional')"><img src="https://images.unsplash.com/photo-1600566753086-00f18fb6b3ea?w=600&q=80"><p>TRADITIONAL →</p></div>
+<div class="card" onclick="openCategory('shape')"><img src="https://images.unsplash.com/photo-1586023492125-27b2c045efd7?w=600&q=80"><p>SHAPE RUGS →</p></div>
+<div class="card" onclick="openCategory('modern')"><img src="https://images.unsplash.com/photo-1600121848594-d8644e57abab?w=600&q=80"><p>MODERN RUGS →</p></div>
+<div class="card" onclick="openCategory('bestsellers')"><img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=600&q=80"><p>BESTSELLERS →</p></div>
+</div><div style="text-align:center"><button class="btn" onclick="openCategory('all')">VIEW ALL CATEGORIES →</button></div></div>
+<div class="section" id="shop" style="background:#faf8f5"><h3>Products</h3><p class="sub">Tap any product to see its full page</p><div class="grid">
+<div class="product" onclick="openProduct('noor')"><img src="https://images.unsplash.com/photo-1600166898405-da9535204843?w=600&q=80"><h4>Noor</h4><span>Rs. 48,000</span></div>
+<div class="product" onclick="openProduct('dastaan')"><img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=600&q=80"><h4>Dastaan</h4><span>Rs. 62,500</span></div>
+<div class="product" onclick="openProduct('gulnaar')"><img src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?w=600&q=80"><h4>Gulnaar</h4><span>Rs. 75,000</span></div>
+<div class="product" onclick="openProduct('mehfil')"><img src="https://images.unsplash.com/photo-1600566753086-00f18fb6b3ea?w=600&q=80"><h4>Mehfil</h4><span>Rs. 39,999</span></div>
+</div><div style="text-align:center"><button class="btn" onclick="openProduct('all')">VIEW ALL PRODUCTS →</button></div></div>
+<div class="bespoke" id="custom"><h3>THE BESPOKE DOOR</h3><p>Custom size, colour and design, handcrafted for you.</p><a class="btn" href="https://wa.me/918840086369?text=Hi, I want a custom Qaleen" target="_blank">GET IN TOUCH</a></div>
+<div class="section" id="installations" style="background:#0f0f0f;color:#fff"><h3 style="color:#fff">CARPET INSTALLATION</h3><p class="sub" style="color:#aaa">Wall, Ceiling & Hanging</p>
+<div style="background:#1c1c1c;border-radius:12px;overflow:hidden;margin-bottom:18px"><img src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?w=800&q=80" style="width:100%;height:280px;object-fit:cover"><div style="padding:18px"><b style="color:#d4af37">CARPET FOR WALL</b><p style="color:#ccc;margin:10px 0">Turn your wall into a living artwork.</p><a class="wa" href="https://wa.me/918840086369?text=Hi, I want Carpet for Wall" target="_blank">Enquire For Wall</a></div></div>
+<div style="background:#1c1c1c;border-radius:12px;overflow:hidden;margin-bottom:18px"><img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=800&q=80" style="width:100%;height:280px;object-fit:cover"><div style="padding:18px"><b style="color:#d4af37">CARPET FOR CEILING</b><p style="color:#ccc;margin:10px 0">A Qaleen ceiling makes a room feel like a royal palace.</p><a class="wa" href="https://wa.me/918840086369?text=Hi, I want Carpet for Ceiling" target="_blank">Enquire For Ceiling</a></div></div>
+<div style="background:#1c1c1c;border-radius:12px;overflow:hidden"><img src="https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?w=800&q=80" style="width:100%;height:280px;object-fit:cover"><div style="padding:18px"><b style="color:#d4af37">CARPET FOR HANGING</b><p style="color:#ccc;margin:10px 0">Tapestries, dividers and headboards.</p><a class="wa" href="https://wa.me/918840086369?text=Hi, I want Carpet for Hanging" target="_blank">Enquire For Hanging</a></div></div></div>
+<div class="section" id="blog"><h3>Blog</h3><p class="sub">Stories of the Qaleen</p><div class="blog-card"><h4>1. Why is hand weaving so special?</h4><p>One Qaleen takes 2-3 months.</p></div><div class="blog-card"><h4>2. How to choose the right size?</h4><p>Front legs of sofa should rest on the Qaleen.</p></div><div class="blog-card"><h4>3. How to take care?</h4><p>Light vacuum once a week.</p></div></div>
+<div class="section" id="about" style="background:#faf8f5"><h3>About Us</h3><p class="sub">Qissa + Qaleen = Our Story</p><div class="about-box"><b>QISSA</b> means STORY. <b>QALEEN</b> means CARPET.<br><br><b>QISSA-E-QALEEN</b> means The Story of the Qaleen.</div><br><div class="about-box"><b>OUR HISTORY</b><br><br>Bhadohi, the Carpet City. Her father started his carpet manufacturing business here. She learnt that craft from him and started <b>QISSA-E-QALEEN</b>.</div><br><div class="about-box" style="padding:0;overflow:hidden"><div style="display:flex"><img src="https://i.imgur.com/Pyj3BuP.jpeg" style="width:45%;object-fit:cover;min-height:260px"><div style="width:55%;padding:20px 16px"><span style="font-size:11px;letter-spacing:2px;color:#8a5a2b">MEET THE FOUNDER</span><b style="font-size:19px;display:block;margin:8px 0">Ms. Insha Siddiqui</b><div style="font-size:13px;line-height:2;color:#555">Age: 21<br>From: Bhadohi<br>Business Administration Student</div></div></div><div style="padding:20px;line-height:1.9">Founder of QISSA-E-QALEEN, from Bhadohi. In 2024 she founded LeadNation.<br><br><b>Because Every Qaleen Is A Qissa.</b></div></div></div>
+<div class="section" id="hospitality"><h3>Hospitality Projects</h3><div class="about-box">Custom Qaleen for hotels, cafes, offices and villas.</div><div style="text-align:center"><a class="btn" href="https://wa.me/918840086369?text=Hi, Hospitality Project" target="_blank">ENQUIRE</a></div></div>
+<div class="section" id="services" style="background:#faf8f5"><h3>Services</h3><div class="blog-card"><h4>✦ Custom Qaleen</h4><p>Your size, colour, design.</p></div><div class="blog-card"><h4>✦ Free Consultation</h4><p>We help you choose.</p></div><div class="blog-card"><h4>✦ Pan India Delivery</h4><p>From Bhadohi to all India.</p></div></div>
+<div class="section" id="sustainability"><h3>Sustainability</h3><div class="about-box">Natural yarn, hand weaving, fair work.</div></div>
+</div>
+
+<div id="catView" class="cat-page"><div class="cat-top"><button class="back-btn" onclick="goHome()">← Back to Home</button><br><b>Shop by Categories</b><div class="cat-pills" id="catPills"><button onclick="scrollToCat('new',this)">New</button><button onclick="scrollToCat('handknotted',this)">Handknotted</button><button onclick="scrollToCat('tufted',this)">Tufted</button><button onclick="scrollToCat('machine',this)">Machine Woven</button><button onclick="scrollToCat('flatweave',this)">Flatweave</button><button onclick="scrollToCat('abstract',this)">Abstract</button><button onclick="scrollToCat('solid',this)">Solid</button><button onclick="scrollToCat('transitional',this)">Transitional</button><button onclick="scrollToCat('traditional',this)">Traditional</button><button onclick="scrollToCat('shape',this)">Shape</button><button onclick="scrollToCat('modern',this)">Modern</button><button onclick="scrollToCat('bestsellers',this)">Bestsellers</button></div></div>
+<div class="cat-sec" id="cat-new"><h3>New Arrivals</h3><div class="grid"><div class="product" onclick="openProduct('noor')"><img src="https://images.unsplash.com/photo-1600166898405-da9535204843?w=600&q=80"><h4>Noor</h4><span>Rs. 48,000</span></div><div class="product" onclick="openProduct('aftab')"><img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=600&q=80"><h4>Aftab</h4><span>Rs. 55,000</span></div></div></div>
+<div class="cat-sec" id="cat-handknotted"><h3>Handknotted</h3><div class="grid"><div class="product" onclick="openProduct('noor')"><img src="https://images.unsplash.com/photo-1600166898405-da9535204843?w=600&q=80"><h4>Noor</h4><span>Rs. 48,000</span></div><div class="product" onclick="openProduct('dastaan')"><img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=600&q=80"><h4>Dastaan</h4><span>Rs. 62,500</span></div></div></div>
+<div class="cat-sec" id="cat-bestsellers"><h3>Bestsellers</h3><div class="grid"><div class="product" onclick="openProduct('dastaan')"><img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=600&q=80"><h4>Dastaan</h4><span>Rs. 62,500</span></div><div class="product" onclick="openProduct('noor')"><img src="https://images.unsplash.com/photo-1600166898405-da9535204843?w=600&q=80"><h4>Noor</h4><span>Rs. 48,000</span></div></div></div>
+<div style="text-align:center;padding:20px"><button class="btn" onclick="goHome()">← BACK TO HOME</button></div></div>
+
+<div id="prodListView" class="cat-page">
+  <div class="mp-page">
+    <div class="mp-head"><button class="back-btn" onclick="goHome()">← Back</button><div class="mp-title">Products</div>
+      <div class="cat-pills" id="mpPills">
+        <button class="active" onclick="setMP_Cat('all',this)">All</button><button onclick="setMP_Cat('new',this)">New</button><button onclick="setMP_Cat('handknotted',this)">Handknotted</button><button onclick="setMP_Cat('tufted',this)">Tufted</button><button onclick="setMP_Cat('machine',this)">Machine Woven</button><button onclick="setMP_Cat('flatweave',this)">Flatweave</button><button onclick="setMP_Cat('abstract',this)">Abstract</button><button onclick="setMP_Cat('solid',this)">Solid</button><button onclick="setMP_Cat('transitional',this)">Transitional</button><button onclick="setMP_Cat('traditional',this)">Traditional</button><button onclick="setMP_Cat('shape',this)">Shape</button><button onclick="setMP_Cat('modern',this)">Modern</button><button onclick="setMP_Cat('bestsellers',this)">Bestsellers</button><button onclick="setMP_Cat('handloom',this)">Handloom</button>
+      </div>
+    </div>
+    <div class="mp-filter-bar"><button class="mp-filter-btn" onclick="openFilter()">☰ &nbsp; FILTER</button><div class="mp-view-toggle"><button class="mp-view-btn" id="viewOneBtn" onclick="setView('one')">▭</button><button class="mp-view-btn active" id="viewGridBtn" onclick="setView('grid')">⊞</button></div></div>
+    <div class="mp-count" id="mpCount">10 Products</div><div class="mp-grid" id="mpGrid"></div>
+    <div style="text-align:center;padding:10px 20px 30px"><button class="btn" onclick="goHome()">← BACK TO HOME</button></div>
+  </div>
+</div>
+
+<div class="mp-filter-overlay" id="filterOverlay" onclick="closeFilter()"></div>
+<div class="mp-filter-drawer" id="filterDrawer"><div style="text-align:right;font-size:22px;cursor:pointer" onclick="closeFilter()">✕</div><h3>Filter</h3><h4>TYPE</h4>
+<label class="mp-f-opt"><input type="radio" name="f-type" value="all" checked onclick="tempFilter='all'"> All</label><label class="mp-f-opt"><input type="radio" name="f-type" value="handloom" onclick="tempFilter='handloom'"> Handloom</label><label class="mp-f-opt"><input type="radio" name="f-type" value="handknotted" onclick="tempFilter='handknotted'"> Handknotted</label><label class="mp-f-opt"><input type="radio" name="f-type" value="tufted" onclick="tempFilter='tufted'"> Tufted</label><label class="mp-f-opt"><input type="radio" name="f-type" value="flatweave" onclick="tempFilter='flatweave'"> Flatweave</label><label class="mp-f-opt"><input type="radio" name="f-type" value="machine" onclick="tempFilter='machine'"> Machine Woven</label>
+<h4>SORT BY PRICE</h4><label class="mp-f-opt"><input type="radio" name="f-sort" value="" checked onclick="tempSort=''"> Featured</label><label class="mp-f-opt"><input type="radio" name="f-sort" value="low" onclick="tempSort='low'"> Price: Low to High</label><label class="mp-f-opt"><input type="radio" name="f-sort" value="high" onclick="tempSort='high'"> Price: High to Low</label>
+<button class="mp-apply" onclick="applyFilter()">APPLY FILTER</button><button class="mp-clear" onclick="clearFilter()">Clear All</button></div>
+
+<div id="singleView" class="cat-page"><div class="cat-top"><button class="back-btn" onclick="openProduct('all')">← All Products</button> <button class="back-btn" onclick="goHome()">Home</button></div><div id="singleContent"></div></div>
+<div id="checkoutView" class="cat-page"><div class="cat-top"><button class="back-btn" onclick="backToProduct()">← Back to Product</button></div><div id="checkoutContent"></div></div>
+
+<!-- ===== MY ORDERS PAGE ===== -->
+<div id="myOrdersView" class="cat-page">
+<div class="cat-top"><button class="back-btn" onclick="goHome()">← Back to Home</button></div>
+<div class="orders-wrap">
+<h2 style="font-weight:400;font-size:28px">My Orders</h2>
+<p style="color:#777;font-size:13px;margin-top:6px">Your cart & your real placed orders - saved on this phone</p>
+<div class="orders-tabs">
+<button class="orders-tab active" id="tabCart" onclick="showOrdersTab('cart')">My Cart</button>
+<button class="orders-tab" id="tabOrders" onclick="showOrdersTab('orders')">Order Details</button>
+</div>
+<div id="myCartSection"></div>
+<div id="myOrdersSection" style="display:none"></div>
+</div>
+</div>
+
+<footer id="contact"><div class="foot-logo"><img src="https://i.imgur.com/IcoBIzZ.jpeg"></div>
+<div class="email-box"><input type="email" placeholder="Email address"><button onclick="alert('Thank you!')">→</button></div><h4>Certifications</h4>
+<div class="certs"><div>GOOD WEAVE</div><div>HAND KNOTTED</div><div>100% WOOL</div><div>MADE IN INDIA</div></div>
+<div class="foot-links"><a onclick="goHomeTo('about')">About Us</a><a onclick="openProduct('all')">Shop</a><a onclick="openMyOrders()">My Orders</a><a onclick="goHomeTo('blog')">Blog</a><a onclick="goHomeTo('contact')">Contact Us</a><a onclick="goHomeTo('hospitality')">Hospitality Projects</a><a onclick="goHomeTo('services')">Services</a><a onclick="goHomeTo('sustainability')">Sustainability</a><a onclick="goHomeTo('installations')">Carpet Installation</a></div>
+<div class="social" style="margin-top:20px"><a href="https://www.instagram.com/qissa_e_qaleen" target="_blank"><img src="https://upload.wikimedia.org/wikipedia/commons/a/a5/Instagram_icon.png"></a><a href="https://www.linkedin.com/showcase/qissaeqaleen/" target="_blank"><img src="https://upload.wikimedia.org/wikipedia/commons/c/ca/LinkedIn_logo_initials.png"></a><a href="https://wa.me/918840086369" target="_blank"><img src="https://upload.wikimedia.org/wikipedia/commons/6/6b/WhatsApp.svg"></a></div>
+<p style="font-size:14px">WhatsApp: 8840086369<br>Bhadohi, Uttar Pradesh, India</p><p style="margin-top:20px;font-size:12px;color:#888">© 2026 Qissa-e-Qaleen</p></footer>
+
+<script>
+var MY_UPI_ID="8840086369@ptyes",MY_NAME="QISSA-E-QALEEN",COMPANY_EMAIL="qissaeqaleen@gmail.com";
+var PRODUCTS={
+noor:{name:"Noor",cat:"Handknotted",type:"handknotted",price:"48,000",priceNum:48000,old:"53,333",soldout:false,img:"https://images.unsplash.com/photo-1600166898405-da9535204843?w=800&q=80",colors:[["Ivory / Beige","#e8dcc8"],["Soft Grey","#c9c9c9"],["Blush Pink","#e8b4b8"]],sizes:["4 x 6 ft - Rs. 48,000","5 x 7 ft - Rs. 58,000","6 x 9 ft - Rs. 78,000","8 x 10 ft - Rs. 98,000"],desc:"Noor matlab roshni. Soft aur royal feeling.",story:"Noor ki kahani Bhadohi ki subah se shuru hoti hai.",keywords:"noor ivory beige cream soft grey pink bedroom living royal light sasta new solid bestseller",reviews:[["Ayesha - Delhi","★★★★★","Living room royal bana diya."]]},
+dastaan:{name:"Dastaan",cat:"Handloom",type:"handloom",price:"62,500",priceNum:62500,old:"69,444",soldout:true,img:"https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=800&q=80",colors:[["Charcoal / Grey","#4a4a4a"],["Indigo Blue","#2c3e6b"],["Ivory","#f5f0e6"]],sizes:["4 x 6 ft - Rs. 62,500","5 x 7 ft - Rs. 74,000","6 x 9 ft - Rs. 95,000","8 x 10 ft - Rs. 1,20,000"],desc:"Abstract pattern, modern home ke liye perfect.",story:"Dastaan dada-nani ki kahaniyon ka naam hai.",keywords:"dastaan abstract modern grey charcoal blue indigo living bestseller handloom dark",reviews:[["Rohan - Lucknow","★★★★★","Sab guests poochte hai kaha se liya."]]},
+gulnaar:{name:"Gulnaar",cat:"Handknotted",type:"handknotted",price:"75,000",priceNum:75000,old:"83,333",soldout:false,img:"https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?w=800&q=80",colors:[["Royal Red","#8b1e2d"],["Deep Maroon","#5e1220"],["Beige / Gold","#d4b78a"]],sizes:["5 x 7 ft - Rs. 75,000","6 x 9 ft - Rs. 95,000","8 x 10 ft - Rs. 1,25,000","9 x 12 ft - Rs. 1,55,000"],desc:"Traditional Bhadohi design, bade living room ke liye best.",story:"Gulnaar Mughal baagon ke phoolon se inspire hai.",keywords:"gulnaar red laal maroon traditional royal mughal flower gold beige living big bada premium",reviews:[["Meera - Jaipur","★★★★★","Dekh ke hi dil aa gaya."]]},
+mehfil:{name:"Mehfil",cat:"Tufted",type:"tufted",price:"39,999",priceNum:39999,old:"44,443",soldout:false,img:"https://images.unsplash.com/photo-1600566753086-00f18fb6b3ea?w=800&q=80",colors:[["Warm Beige","#d9c7a7"],["Olive Green","#6b7a4a"],["Soft Blue","#a8b8c8"]],sizes:["4 x 6 ft - Rs. 39,999","5 x 7 ft - Rs. 49,999","6 x 9 ft - Rs. 68,000","8 x 10 ft - Rs. 88,000"],desc:"Soft, durable, daily use ke liye perfect.",story:"Mehfil us sham ka naam hai jab parivaar ek Qaleen pe chai peeta hai.",keywords:"mehfil beige green olive blue soft cheap sasta budget tufted daily bedroom living modern transitional",reviews:[["Anjali - Noida","★★★★★","Daily use me bhi new jaisa."]]},
+aftab:{name:"Aftab",cat:"Handloom",type:"handloom",price:"55,000",priceNum:55000,old:"61,111",soldout:true,img:"https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=800&q=80",colors:[["Golden Beige","#d4b78a"],["Warm Brown","#8a5a2b"],["Ivory","#f5f0e6"]],sizes:["4 x 6 ft - Rs. 55,000","5 x 7 ft - Rs. 65,000","6 x 9 ft - Rs. 85,000","8 x 10 ft - Rs. 1,05,000"],desc:"Aftab matlab suraj. Warm golden tones.",story:"Aftab Bhadohi ki dhoop se inspire hai.",keywords:"aftab golden yellow brown warm sun handloom living abstract",reviews:[["Riya - Delhi","★★★★★","Golden colour bilkul photo jaisa hai."]]},
+mehr:{name:"Mehr",cat:"Flatweave",type:"flatweave",price:"45,000",priceNum:45000,old:"50,000",soldout:false,img:"https://images.unsplash.com/photo-1586023492125-27b2c045efd7?w=800&q=80",colors:[["Soft Pink","#e8b4b8"],["Peach","#f0c8a0"],["Cream","#f5f0e6"]],sizes:["4 x 6 ft - Rs. 45,000","5 x 7 ft - Rs. 55,000","6 x 9 ft - Rs. 75,000","8 x 10 ft - Rs. 95,000"],desc:"Mehr matlab pyaar. Soft aur halka, bedroom ke liye perfect.",story:"Mehr us pyaar ka naam hai jo maa Qaleen me bunti hai.",keywords:"mehr pink gulabi peach cream soft bedroom flatweave light halka pyaar love",reviews:[["Sana - Lucknow","★★★★★","Bedroom ke liye perfect."]]},
+noor2:{name:"Noor - Solid",cat:"Handknotted",type:"handknotted",price:"48,000",priceNum:48000,old:"53,333",soldout:false,img:"https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?w=800&q=80",colors:[["Ivory / Beige","#e8dcc8"]],sizes:["4 x 6 ft - Rs. 48,000","5 x 7 ft - Rs. 58,000"],desc:"Solid colour Noor.",story:"Noor solid version.",keywords:"noor solid beige ivory plain simple handknotted",reviews:[["Ayesha - Delhi","★★★★★","Simple aur classy."]]},
+dastaan2:{name:"Dastaan - Bestseller",cat:"Handloom",type:"handloom",price:"62,500",priceNum:62500,old:"69,444",soldout:false,img:"https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=800&q=80",colors:[["Charcoal / Grey","#4a4a4a"]],sizes:["4 x 6 ft - Rs. 62,500","5 x 7 ft - Rs. 74,000"],desc:"Bestseller Dastaan.",story:"Sabse zyada bikne wala.",keywords:"dastaan bestseller abstract modern handloom",reviews:[["Rohan - Lucknow","★★★★★","Bestseller hi hai."]]},
+gulnaar2:{name:"Gulnaar - Shape",cat:"Handknotted",type:"handknotted",price:"75,000",priceNum:75000,old:"83,333",soldout:true,img:"https://images.unsplash.com/photo-1586023492125-27b2c045efd7?w=800&q=80",colors:[["Royal Red","#8b1e2d"]],sizes:["5 x 7 ft - Rs. 75,000"],desc:"Shape wali Gulnaar.",story:"Shape me bhi royal.",keywords:"gulnaar shape round gol red laal traditional",reviews:[["Meera - Jaipur","★★★★★","Shape bahut pyari hai."]]},
+mehfil2:{name:"Mehfil - Modern",cat:"Machine Woven",type:"machine",price:"39,999",priceNum:39999,old:"44,443",soldout:false,img:"https://images.unsplash.com/photo-1600121848594-d8644e57abab?w=800&q=80",colors:[["Warm Beige","#d9c7a7"]],sizes:["4 x 6 ft - Rs. 39,999"],desc:"Modern Mehfil.",story:"Modern ghar ke liye.",keywords:"mehfil modern machine beige cheap sasta",reviews:[["Anjali - Noida","★★★★★","Modern look."]]}
+};
+var CAT_MAP={all:['noor','dastaan','gulnaar','mehfil','aftab','mehr','noor2','dastaan2','gulnaar2','mehfil2'],new:['noor','aftab','mehr'],handknotted:['noor','dastaan','gulnaar','aftab','noor2','gulnaar2'],tufted:['mehfil','mehr','dastaan'],machine:['aftab','mehr','mehfil','mehfil2'],flatweave:['mehr','noor','gulnaar'],abstract:['dastaan','aftab','dastaan2'],solid:['noor','gulnaar','noor2'],transitional:['gulnaar','mehfil'],traditional:['mehfil','noor'],shape:['gulnaar','mehr','gulnaar2'],modern:['mehfil','dastaan','mehfil2'],bestsellers:['dastaan','noor','gulnaar','dastaan2'],handloom:['dastaan','aftab','dastaan2']};
+var selectedSize={},selectedColor={},viewed=[],currentKey='noor',currentQty=1,currentFilter='all',currentSort='',tempFilter='all',tempSort='',currentView='grid',currentCat='all',cart=[];
+var SYN={'laal':'red','lal':'red','neela':'blue','nila':'blue','hara':'green','gulabi':'pink','peela':'yellow','safed':'white','kala':'black','brown':'brown','bed':'bedroom','sofa':'living','drawing':'living','dining':'dining','hall':'living','sasta':'cheap','sasti':'cheap','cheap':'cheap','budget':'cheap','kam price':'cheap','low price':'cheap','mehnga':'premium','premium':'premium','royal':'premium','luxury':'premium','gol':'shape','round':'shape','oval':'shape','bada':'big','chota':'small','small':'small','big':'big','new':'new','latest':'new','best':'bestseller','popular':'bestseller'};
+function normalizeSearch(q){q=q.toLowerCase().trim();Object.keys(SYN).forEach(function(k){q=q.split(k).join(SYN[k])});return q;}
+function matchProduct(p,q){if(!q)return true;var hay=(p.name+' '+p.cat+' '+p.type+' '+p.desc+' '+p.keywords+' '+p.colors.map(function(c){return c[0]}).join(' ')).toLowerCase();hay=normalizeSearch(hay);var words=q.split(/\s+/).filter(Boolean);var num=q.match(/\d+/);if(q.includes('under')||q.includes('50000')||q.includes('40000')||q.includes('cheap')){if(num && p.priceNum>parseInt(num[0]))return false;if(q.includes('cheap') && p.priceNum>50000)return false;}if(q.includes('above')&&num && p.priceNum<parseInt(num[0]))return false;return words.every(function(w){return hay.includes(w)||hay.split(' ').some(function(h){return h.startsWith(w)||w.startsWith(h)})});}
+function openSearch(){document.getElementById('searchOverlay').classList.add('show');document.getElementById('searchInput').value='';document.getElementById('searchSuggest').innerHTML='';document.getElementById('searchResults').innerHTML='<p style="font-family:Inter,sans-serif;color:#888;font-size:14px">Type karke search karo - jaise <b style="color:#111">Red</b>, <b style="color:#111">Bedroom</b>, <b style="color:#111">Handknotted</b></p>';setTimeout(function(){document.getElementById('searchInput').focus()},100)}
+function closeSearch(){document.getElementById('searchOverlay').classList.remove('show')}
+function quickSearch(t){document.getElementById('searchInput').value=t;doSearch(t)}
+function doSearch(raw){var q=normalizeSearch(raw||'');if(!q){document.getElementById('searchSuggest').innerHTML='';document.getElementById('searchResults').innerHTML='';return}var keys=Object.keys(PRODUCTS).filter(function(k){return matchProduct(PRODUCTS[k],q)});document.getElementById('searchSuggest').innerHTML=keys.slice(0,4).map(function(k){var p=PRODUCTS[k];return '<button onclick="closeSearch();openProduct(\''+k+'\')"><img src="'+p.img+'"><div>'+p.name+'<span>'+p.cat+' • Rs. '+p.price+'</span></div><span style="margin-left:auto">→</span></button>'}).join('');if(keys.length===0){document.getElementById('searchResults').innerHTML='<h3>No results for "'+raw+'"</h3><p class="res-count">Try - Red, Bedroom, Handknotted, Modern, Sasta</p><button class="btn" onclick="closeSearch();openProduct(\'all\')">VIEW ALL PRODUCTS →</button>';return}document.getElementById('searchResults').innerHTML='<h3>Results for "'+raw+'"</h3><p class="res-count">'+keys.length+' Products found</p><div class="mp-grid" style="padding:0">'+keys.map(function(k){var p=PRODUCTS[k];var badge=p.soldout?'<div class="mp-soldout">Sold out</div>':'';return '<div class="mp-product" onclick="closeSearch();openProduct(\''+k+'\')"><div class="mp-img-wrap">'+badge+'<img src="'+p.img+'"></div><h4>'+p.name+'</h4><div class="mp-price">Rs. '+p.price+'.00</div></div>'}).join('')+'</div>';}
+function doSearchFromDrawer(v){closeMenu();openSearch();document.getElementById('searchInput').value=v;doSearch(v)}
+
+/* ===== MY ORDERS - REAL DATA IN localStorage ===== */
+function getSavedOrders(){try{return JSON.parse(localStorage.getItem('qissa_orders')||'[]')}catch(e){return []}}
+function saveOrderToStorage(order){var list=getSavedOrders();list.unshift(order);localStorage.setItem('qissa_orders',JSON.stringify(list));}
+function getSavedCart(){try{return JSON.parse(localStorage.getItem('qissa_cart')||'[]')}catch(e){return []}}
+function saveCartToStorage(){localStorage.setItem('qissa_cart',JSON.stringify(cart));localStorage.setItem('qissa_cart_meta',JSON.stringify({selectedSize:selectedSize,selectedColor:selectedColor}));}
+function loadCartFromStorage(){try{var c=JSON.parse(localStorage.getItem('qissa_cart')||'[]');if(c.length){cart=c;var m=JSON.parse(localStorage.getItem('qissa_cart_meta')||'{}');selectedSize=m.selectedSize||selectedSize;selectedColor=m.selectedColor||selectedColor;}}catch(e){}}
+loadCartFromStorage();
+function updateCartBadge(){var b=document.getElementById('cartBadge');if(!b)return;var total=cart.reduce(function(s,i){return s+i.qty},0);b.innerText=total;b.classList.toggle('hide',total===0)}
+function openCart(){renderCart();document.getElementById('cartDrawer').classList.add('open');document.getElementById('cartOverlay').classList.add('show')}
+function closeCart(){document.getElementById('cartDrawer').classList.remove('open');document.getElementById('cartOverlay').classList.remove('show')}
+function renderCart(){var body=document.getElementById('cartBody'),foot=document.getElementById('cartFoot');if(cart.length===0){body.innerHTML='<p style="color:#888;text-align:center;padding:40px 0">Cart khaali hai.<br><br><button class="btn" onclick="closeCart();openProduct(\'all\')">SHOP NOW →</button></p>';foot.innerHTML='';return}var total=0;body.innerHTML=cart.map(function(item,idx){var p=PRODUCTS[item.key];var line=p.priceNum*item.qty;total+=line;return '<div class="cart-item"><img src="'+p.img+'"><div class="cart-item-info"><b>'+p.name+'</b><p>'+(selectedColor[item.key]||p.colors[0][0])+' • '+(selectedSize[item.key]||p.sizes[0]).split(' - ')[0]+'</p><p>Qty: '+item.qty+'</p><button class="cart-remove" onclick="removeFromCart('+idx+')">Remove</button></div><div class="cart-item-price">₹'+line.toLocaleString('en-IN')+'</div></div>'}).join('');foot.innerHTML='<div class="cart-total"><span>Total</span><span>₹'+total.toLocaleString('en-IN')+'</span></div><button class="cart-checkout" onclick="closeCart();checkoutFromCart()">CHECKOUT →</button><button class="cart-continue" onclick="closeCart();openProduct(\'all\')">Continue Shopping</button>';}
+function removeFromCart(idx){cart.splice(idx,1);saveCartToStorage();updateCartBadge();renderCart();renderMyOrdersPage();}
+function checkoutFromCart(){if(cart.length===0)return;currentKey=cart[0].key;currentQty=cart[0].qty;openCheckout(currentKey)}
+
+/* ===== MY ORDERS PAGE ===== */
+var ordersTab='cart';
+function openMyOrders(){closeMenu();hideAll();document.getElementById('myOrdersView').style.display='block';renderMyOrdersPage();}
+function showOrdersTab(tab){ordersTab=tab;document.getElementById('tabCart').classList.toggle('active',tab==='cart');document.getElementById('tabOrders').classList.toggle('active',tab==='orders');document.getElementById('myCartSection').style.display=tab==='cart'?'block':'none';document.getElementById('myOrdersSection').style.display=tab==='orders'?'block':'none';renderMyOrdersPage();}
+function renderMyOrdersPage(){
+  // --- MY CART SECTION ---
+  var cartDiv=document.getElementById('myCartSection');
+  if(cart.length===0){
+    cartDiv.innerHTML='<div class="empty-order">🛒<br><b>Your cart is empty</b><br>Abhi koi Qaleen cart me nahi hai.<br><br><button class="track-btn2" onclick="openProduct(\'all\')">SHOP NOW →</button></div>';
+  } else {
+    var total=0;
+    var itemsHtml=cart.map(function(item,idx){var p=PRODUCTS[item.key];var line=p.priceNum*item.qty;total+=line;var col=selectedColor[item.key]||p.colors[0][0];var sz=selectedSize[item.key]||p.sizes[0];return '<div class="order-card"><div class="order-body"><img src="'+p.img+'"><div class="order-info"><b>'+p.name+' Qaleen</b><br>Colour: '+col+'<br>Size: '+sz+'<br>Qty: '+item.qty+'<br><b>Rs. '+line.toLocaleString('en-IN')+'</b></div></div><div class="order-foot"><button class="track-btn2" onclick="removeFromCart('+idx+')">Remove from Cart</button></div></div>'}).join('');
+    cartDiv.innerHTML=itemsHtml+'<div class="order-card"><div style="padding:16px;display:flex;justify-content:space-between;font-weight:700"><span>Total</span><span>₹'+total.toLocaleString('en-IN')+'</span></div><div class="order-foot"><button class="track-btn" onclick="checkoutFromCart()">CHECKOUT →</button></div></div>';
+  }
+  // --- ORDER DETAILS SECTION - REAL ORDERS ONLY ---
+  var orders=getSavedOrders();
+  var ordDiv=document.getElementById('myOrdersSection');
+  if(orders.length===0){
+    ordDiv.innerHTML='<div class="empty-order">📦<br><b>No orders yet</b><br>Abhi aapne koi order place nahi kiya hai.<br>Jab aap checkout pe payment karke<br><b>I HAVE PAID</b> dabayenge, tab order yahan dikhega.<br><br><button class="track-btn2" onclick="openProduct(\'all\')">SHOP NOW →</button></div>';
+  } else {
+    ordDiv.innerHTML=orders.map(function(o,idx){
+      var waMsg="Track my order\n\nOrder ID: "+o.orderId+"\nProduct: "+o.productName+" Qaleen\nColour: "+o.colour+"\nSize: "+o.size+"\nQty: "+o.qty+"\nAmount: Rs. "+o.total.toLocaleString('en-IN')+"\nUTR: "+o.utr+"\nOrder Date: "+o.date+"\n\nName: "+o.name+"\nEmail: "+(o.email||"Not Provided")+"\nPhone: "+o.phone+"\nAddress: "+o.address+", "+o.city+", "+o.state+" - "+o.pin;
+      var waLink="https://wa.me/918840086369?text="+encodeURIComponent(waMsg);
+      return '<div class="order-card"><div class="order-card-head"><b>Order ID: '+o.orderId+'</b><span class="order-status">● Payment Received</span></div><div class="order-body"><img src="'+o.img+'"><div class="order-info"><b>'+o.productName+' Qaleen</b><br>Colour: '+o.colour+'<br>Size: '+o.size+'<br>Qty: '+o.qty+' • Total: <b>Rs. '+o.total.toLocaleString('en-IN')+'</b><br>UTR: '+o.utr+'<br>Date: '+o.date+'</div></div><div style="padding:0 16px 12px;font-size:13px;line-height:1.8;color:#444"><b>Customer Details</b><br>Name: '+o.name+'<br>Email: '+(o.email||"Not Provided")+'<br>Phone: '+o.phone+'<br>Address: '+o.address+', '+o.city+', '+o.state+' - '+o.pin+'</div><div class="order-foot"><a class="track-btn" href="'+waLink+'" target="_blank">📍 TRACK MY ORDER - WhatsApp</a></div></div>';
+    }).join('');
+  }
+}
+function trackOrder(idx){
+  var o=getSavedOrders()[idx]; if(!o) return;
+  var msg="Track my order\n\nOrder ID: "+o.orderId+"\nProduct: "+o.productName+" Qaleen\nColour: "+o.colour+"\nSize: "+o.size+"\nQty: "+o.qty+"\nAmount: Rs. "+o.total.toLocaleString('en-IN')+"\nUTR: "+o.utr+"\nOrder Date: "+o.date+"\n\nName: "+o.name+"\nEmail: "+(o.email||"Not Provided")+"\nPhone: "+o.phone+"\nAddress: "+o.address+", "+o.city+", "+o.state+" - "+o.pin;
+  window.open("https://wa.me/918840086369?text="+encodeURIComponent(msg),"_blank");
+}
+
+function openMenu(){document.getElementById('drawer').classList.add('open');document.getElementById('overlay').classList.add('show')}
+function closeMenu(){document.getElementById('drawer').classList.remove('open');document.getElementById('overlay').classList.remove('show')}
+function hideAll(){['homeView','catView','prodListView','singleView','checkoutView','myOrdersView'].forEach(function(id){document.getElementById(id).style.display='none'});window.scrollTo(0,0)}
+function openCategory(c){closeMenu();hideAll();document.getElementById('catView').style.display='block';if(c&&c!=='all')setTimeout(function(){var e=document.getElementById('cat-'+c);if(e)e.scrollIntoView({behavior:'smooth'})},100)}
+function scrollToCat(c,b){var e=document.getElementById('cat-'+c);if(e)e.scrollIntoView({behavior:'smooth'});document.querySelectorAll('#catPills button').forEach(function(x){x.classList.remove('active')});if(b)b.classList.add('active')}
+function fmtPrice(n){return 'Rs. '+n.toLocaleString('en-IN')+'.00'}
+function setMP_Cat(cat,btn){currentCat=cat;currentFilter='all';document.querySelectorAll('#mpPills button').forEach(function(x){x.classList.remove('active')});if(btn)btn.classList.add('active');renderMP()}
+function renderMP(){var keys=CAT_MAP[currentCat]?CAT_MAP[currentCat].slice():Object.keys(PRODUCTS);if(currentFilter!=='all'){keys=keys.filter(function(k){return PRODUCTS[k].type===currentFilter})}if(currentSort==='low'){keys.sort(function(a,b){return PRODUCTS[a].priceNum-PRODUCTS[b].priceNum})}if(currentSort==='high'){keys.sort(function(a,b){return PRODUCTS[b].priceNum-PRODUCTS[a].priceNum})}document.getElementById('mpCount').innerText=keys.length+' Products';if(keys.length===0){document.getElementById('mpGrid').innerHTML='<div class="mp-empty">Is category me koi product nahi hai.</div>';return}document.getElementById('mpGrid').innerHTML=keys.map(function(k){var p=PRODUCTS[k];var badge=p.soldout?'<div class="mp-soldout">Sold out</div>':'';return '<div class="mp-product" onclick="openProduct(\''+k+'\')"><div class="mp-img-wrap">'+badge+'<img src="'+p.img+'"></div><h4>'+p.name+'</h4><div class="mp-price">'+fmtPrice(p.priceNum)+'</div><label class="mp-catalog" onclick="event.stopPropagation()"><input type="checkbox" onclick="event.stopPropagation()"> Download catalogue</label></div>'}).join('')}
+function setView(v){currentView=v;document.getElementById('viewOneBtn').classList.toggle('active',v==='one');document.getElementById('viewGridBtn').classList.toggle('active',v==='grid');document.getElementById('mpGrid').classList.toggle('one-col',v==='one')}
+function openFilter(){document.getElementById('filterDrawer').classList.add('open');document.getElementById('filterOverlay').classList.add('show');tempFilter=currentFilter;tempSort=currentSort}
+function closeFilter(){document.getElementById('filterDrawer').classList.remove('open');document.getElementById('filterOverlay').classList.remove('show')}
+function applyFilter(){currentFilter=tempFilter;currentSort=tempSort;closeFilter();renderMP()}
+function clearFilter(){currentFilter='all';currentSort='';currentCat='all';tempFilter='all';tempSort='';document.querySelectorAll('#mpPills button').forEach(function(x){x.classList.toggle('active',x.innerText==='All')});document.querySelectorAll('input[name="f-type"]').forEach(function(r){r.checked=r.value==='all'});document.querySelectorAll('input[name="f-sort"]').forEach(function(r){r.checked=r.value==='' });closeFilter();renderMP()}
+function openProduct(key){closeMenu();hideAll();if(key==='all'){document.getElementById('prodListView').style.display='block';renderMP();return}var p=PRODUCTS[key];currentKey=key;currentQty=1;selectedSize[key]=p.sizes[0];selectedColor[key]=p.colors[0][0];if(!viewed.includes(key))viewed.unshift(key);var others=Object.keys(PRODUCTS).filter(function(k){return k!==key}).slice(0,4).map(function(k){var o=PRODUCTS[k];return '<div class="product" onclick="openProduct(\''+k+'\')"><img src="'+o.img+'"><h4>'+o.name+'</h4><span>Rs. '+o.price+'</span></div>'}).join('');var col=p.colors.map(function(c,i){return '<div class="color-dot '+(i===0?'sel':'')+'" style="background:'+c[1]+'" onclick="pickColor(\''+key+'\',\''+c[0]+'\',this)"></div>'}).join('');var siz=p.sizes.map(function(s,i){return '<button class="size-btn '+(i===0?'sel':'')+'" onclick="pickSize(\''+key+'\',\''+s+'\',this)">'+s+'</button>'}).join('');var rev=p.reviews.map(function(r){return '<div class="review"><div class="stars">'+r[1]+'</div><b>'+r[0]+'</b><p style="color:#666;margin-top:6px">'+r[2]+'</p></div>'}).join('');document.getElementById('singleContent').innerHTML='<div class="p-detail"><img class="main" src="'+p.img+'"><h1>'+p.name+' Qaleen</h1><div class="stars">★★★★★ (4.9) • 120+ Happy Customers</div><div class="price" style="margin-top:10px">Rs. '+p.price+' <s>Rs. '+p.old+'</s> <span style="font-size:12px;color:green">10% OFF - QISSA10</span></div><p style="color:#666;margin-top:8px">Inclusive of all taxes • Hand-knotted in Bhadohi</p><div class="label">COLOUR - <span id="col-'+key+'">'+p.colors[0][0]+'</span></div><div class="color-row">'+col+'</div><div class="label">SIZE</div><div class="size-row">'+siz+'</div><p style="font-size:12px;color:#777;margin-top:8px">Selected: <b id="size-'+key+'">'+p.sizes[0]+'</b></p><div class="label">QUANTITY</div><div class="qty-row"><button onclick="changeQty(-1)">-</button><b id="qtyVal">1</b><button onclick="changeQty(1)">+</button></div><button class="add-btn" onclick="addToCart()">ADD TO CART 🛒</button><button class="buy-btn" onclick="openCheckout(\''+key+'\')">BUY IT NOW →</button><a class="wa" href="https://wa.me/918840086369?text=Hi, I want '+p.name+' Qaleen" target="_blank">Order on WhatsApp</a><div class="acc"><div class="acc-item" onclick="this.classList.toggle(\'open\')"><b>Product Details <span>+</span></b><p>Material: 100% Wool<br>Weaving: Hand-Knotted / Tufted<br>Made in: Bhadohi<br><br>'+p.desc+'</p></div><div class="acc-item" onclick="this.classList.toggle(\'open\')"><b>Design Story <span>+</span></b><p>'+p.story+'</p></div><div class="acc-item" onclick="this.classList.toggle(\'open\')"><b>Shipping & Returns <span>+</span></b><p>Free Shipping • 5-7 Days • 7 Days Return on defect</p></div></div><h3 style="margin:26px 0 12px;text-align:left">Reviews</h3>'+rev+'<h3 style="margin:26px 0 12px;text-align:left">You May Also Like</h3><div class="grid">'+others+'</div></div>';document.getElementById('singleView').style.display='block'}
+function changeQty(d){currentQty=Math.max(1,currentQty+d);var e=document.getElementById('qtyVal');if(e)e.innerText=currentQty}
+function addToCart(){var ex=cart.find(function(i){return i.key===currentKey});if(ex)ex.qty+=currentQty;else cart.push({key:currentKey,qty:currentQty});saveCartToStorage();updateCartBadge();alert(PRODUCTS[currentKey].name+' x '+currentQty+' Cart me add ho gaya!');openCart()}
+function pickSize(k,s,b){selectedSize[k]=s;document.getElementById('size-'+k).innerText=s;b.parentNode.querySelectorAll('.size-btn').forEach(function(x){x.classList.remove('sel')});b.classList.add('sel');saveCartToStorage()}
+function pickColor(k,c,e){selectedColor[k]=c;document.getElementById('col-'+k).innerText=c;e.parentNode.querySelectorAll('.color-dot').forEach(function(x){x.classList.remove('sel')});e.classList.add('sel');saveCartToStorage()}
+function backToProduct(){openProduct(currentKey)}
+function fmt(n){return '₹'+n.toLocaleString('en-IN',{minimumFractionDigits:2,maximumFractionDigits:2})}
+function openCheckout(key){currentKey=key||currentKey;var p=PRODUCTS[currentKey];hideAll();document.getElementById('checkoutView').style.display='block';var total=p.priceNum*currentQty,sizeShort=selectedSize[currentKey].split(' - ')[0].replace(' ft',''),tax=total-(total/1.18);var upi="upi://pay?pa="+encodeURIComponent(MY_UPI_ID)+"&pn="+encodeURIComponent(MY_NAME)+"&am="+total+"&cu=INR&tn="+encodeURIComponent(p.name+" Qaleen "+selectedSize[currentKey]+" x"+currentQty);var qr="https://api.qrserver.com/v1/create-qr-code/?size=220x220&data="+encodeURIComponent(upi);document.getElementById('checkoutContent').innerHTML='<div class="checkout-wrap"><div class="summary"><div class="sum-item"><div class="sum-img"><img src="'+p.img+'"><span class="sum-badge">'+currentQty+'</span></div><div class="sum-name"><b>'+p.name+'</b><span>'+selectedColor[currentKey].split(' /')[0]+' / '+sizeShort+' • Qty: '+currentQty+'</span></div><div class="sum-price">'+fmt(total)+'</div></div><div class="sum-row" style="margin-top:28px"><span>Subtotal</span><span>'+fmt(total)+'</span></div><div class="sum-row"><span>Shipping</span><span class="grey" id="shipText">Enter shipping address</span></div><div class="sum-total"><b>Total</b><span><span class="inr">INR</span><b>'+fmt(total)+'</b></span></div><div class="sum-tax">Including '+fmt(tax)+' in taxes</div></div><div class="check-form"><h2>Contact <a>Sign in</a></h2><input class="f-input" type="email" id="ck-email" placeholder="Email"><label class="f-check"><input type="checkbox"> Email me with news and offers</label><h2>Delivery</h2><select class="f-input" id="ck-country"><option>India</option></select><div class="f-row"><input class="f-input" id="ck-first" placeholder="First name"><input class="f-input" id="ck-last" placeholder="Last name"></div><input class="f-input" id="ck-address" placeholder="Address" oninput="document.getElementById(\'shipText\').innerText=this.value?\'FREE\':\'Enter shipping address\'"><input class="f-input" id="ck-apt" placeholder="Apartment, suite, etc. (optional)"><div class="f-row3"><input class="f-input" id="ck-city" placeholder="City"><select class="f-input" id="ck-state"><option>Uttar Pradesh</option><option>Delhi</option><option>Maharashtra</option><option>Rajasthan</option><option>Madhya Pradesh</option><option>Bihar</option><option>West Bengal</option><option>Karnataka</option><option>Tamil Nadu</option><option>Gujarat</option><option>Punjab</option><option>Haryana</option><option>Other</option></select><input class="f-input" id="ck-pin" placeholder="PIN code"></div><input class="f-input" type="tel" id="ck-phone" placeholder="Phone"><label class="f-check"><input type="checkbox"> Save this information for next time</label><h2>Shipping method</h2><div class="ship-box"><span>Free Shipping (5-7 Business Days)</span><b>FREE</b></div><h2>Payment</h2><p style="color:#666;font-size:14px;margin-bottom:12px">Pay via UPI QR / UPI ID. Quantity: '+currentQty+'</p><div class="pay-box"><b>Pay via UPI</b><p style="color:#666;font-size:14px;margin:8px 0">Amount: <b>'+fmt(total)+'</b></p><img src="'+qr+'" alt="Payment QR"><div class="upi-id">UPI ID: '+MY_UPI_ID+'</div><button class="copy-btn" onclick="copyUPI()">Copy UPI ID</button><a class="pay-app-btn" href="'+upi+'">Pay from GPay / PhonePe / Paytm</a></div><input class="f-input" style="margin-top:14px" id="ck-utr" placeholder="UTR / Transaction ID (payment ke baad)"><button class="buy-btn" onclick="confirmOrder()">I HAVE PAID - CONFIRM ORDER</button><p style="color:#888;font-size:13px;text-align:center;margin-top:10px">Order details hamare email pe jayengi. Order My Orders me bhi save ho jayega.</p><div class="success-box" id="ck-success">✅ <b>Thank You!</b><br><b style="font-size:18px">Our Executive Will Reach You Soon!!</b><br><br><button class="buy-btn" onclick="openMyOrders()">VIEW MY ORDERS →</button><button class="buy-btn" style="background:#fff;color:#111;border:1px solid #ddd" onclick="goHome()">Continue Shopping</button></div></div></div>';window.scrollTo(0,0)}
+function copyUPI(){navigator.clipboard.writeText(MY_UPI_ID);alert('UPI ID copied: '+MY_UPI_ID)}
+function confirmOrder(){var email=document.getElementById('ck-email').value.trim(),first=document.getElementById('ck-first').value.trim(),last=document.getElementById('ck-last').value.trim(),addr=document.getElementById('ck-address').value.trim(),apt=document.getElementById('ck-apt').value.trim(),city=document.getElementById('ck-city').value.trim(),state=document.getElementById('ck-state').value,pin=document.getElementById('ck-pin').value.trim(),phone=document.getElementById('ck-phone').value.trim(),utr=document.getElementById('ck-utr').value.trim();if(!first)return alert('First name daalo');if(!addr)return alert('Address daalo');if(!city)return alert('City daalo');if(!pin)return alert('PIN code daalo');if(!phone||phone.length<10)return alert('Sahi Phone Number daalo');if(!utr)return alert('UTR / Transaction ID daalo');var p=PRODUCTS[currentKey],name=first+' '+last,total=p.priceNum*currentQty;var orderId='QE'+Date.now().toString().slice(-6);var order={orderId:orderId,productName:p.name,img:p.img,colour:selectedColor[currentKey],size:selectedSize[currentKey],qty:currentQty,total:total,utr:utr,name:name,email:email,phone:phone,address:addr+(apt?', '+apt:''),city:city,state:state,pin:pin,date:new Date().toLocaleString('en-IN',{day:'numeric',month:'short',year:'numeric',hour:'numeric',minute:'2-digit'})};saveOrderToStorage(order);var msg="NEW ORDER - QISSA-E-QALEEN\n\nOrder ID: "+orderId+"\nProduct: "+p.name+" Qaleen\nProduct Photo: "+p.img+"\nPrice: Rs. "+p.price+" x "+currentQty+" = Rs. "+total+"\nColour: "+selectedColor[currentKey]+"\nSize: "+selectedSize[currentKey]+"\nQuantity: "+currentQty+"\n\nCustomer:\nName: "+name+"\nPhone: "+phone+"\nEmail: "+(email||'Not Provided')+"\n\nDelivery:\n"+addr+(apt?', '+apt:'')+", "+city+", "+state+" - "+pin+", India\n\nPayment:\nUPI: "+MY_UPI_ID+"\nAmount: Rs. "+total+"\nUTR: "+utr;window.location.href='mailto:'+COMPANY_EMAIL+'?subject='+encodeURIComponent('NEW ORDER - '+p.name+' x'+currentQty+' - Rs. '+total+' - '+name)+'&body='+encodeURIComponent(msg);document.getElementById('ck-success').style.display='block';document.getElementById('ck-success').scrollIntoView({behavior:'smooth'})}
+function goHome(){hideAll();document.getElementById('homeView').style.display='block'}
+function goHomeTo(id){closeMenu();hideAll();document.getElementById('homeView').style.display='block';setTimeout(function(){var e=document.getElementById(id);if(e)e.scrollIntoView({behavior:'smooth'})},100)}
+</script>
+</body>
+</html>
